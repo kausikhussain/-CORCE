@@ -8,7 +8,7 @@
 
 ## 1. Actual Project Architecture
 
-This application is a single-page React storefront built with Vite (plain JavaScript + CSS + Zustand, rather than Next.js / Tailwind / TypeScript). Everything renders client-side inside `#root` from [`src/main.jsx`](./src/main.jsx) and [`src/App.jsx`](./src/App.jsx):
+This application is a single-page React storefront built with Vite (plain JavaScript + CSS + Zustand, rather than Next.js / Tailwind / TypeScript). Everything renders client-side inside `#root` from [`src/main.jsx`](../../src/main.jsx) and [`src/App.jsx`](../../src/App.jsx):
 
 ```text
 perfume-source/
@@ -61,7 +61,7 @@ perfume-source/
 
 ## 2. Technologies & Exact Installed Versions
 
-Verified against [`package.json`](./package.json) and [`package-lock.json`](./package-lock.json):
+Verified against [`package.json`](../../package.json) and [`package-lock.json`](../../package-lock.json):
 
 | Package | Role | Declared | Installed Version |
 | :--- | :--- | :--- | :--- |
@@ -110,10 +110,10 @@ Verified against [`package.json`](./package.json) and [`package-lock.json`](./pa
 
 ## 5. Issues Identified & Addressed During Release Audit
 
-1. **Missing ESLint Configuration**: `package.json` declared ESLint 9 dev dependencies without an `eslint.config.js`; added [`eslint.config.js`](./eslint.config.js) and fixed the `heroRef.current` cleanup warning in [`Hero.jsx`](./src/components/Hero.jsx).
-2. **Broken `#footer` Navigation Target & Dead Links**: Added missing `id="footer"` to [`Footer.jsx`](./src/components/Footer.jsx) so navbar `Newsletter` link scrolls cleanly, replaced dead `#contact` anchors, and converted `href="#"` social links into clean non-navigating demo buttons.
+1. **Missing ESLint Configuration**: `package.json` declared ESLint 9 dev dependencies without an `eslint.config.js`; added [`eslint.config.js`](../../eslint.config.js) and fixed the `heroRef.current` cleanup warning in [`Hero.jsx`](../../src/components/Hero.jsx).
+2. **Broken `#footer` Navigation Target & Dead Links**: Added missing `id="footer"` to [`Footer.jsx`](../../src/components/Footer.jsx) so navbar `Newsletter` link scrolls cleanly, replaced dead `#contact` anchors, and converted `href="#"` social links into clean non-navigating demo buttons.
 3. **Public-Facing Claims Cleanup**: Removed unsupported claims (`4.9 / 5.0` rating, `2,400+ verified reviews`, `Verified Buyer ✓`, real order/email confirmation, Grasse/New Delhi production claims) from UI copy and `README.md`, clearly marking checkout, impressions, and pricing as demonstration concept features.
-4. **Unused Media Dumps & Stale Body Padding**: Removed ~26 MB of unreferenced UUID dumps (`public/perfume/`, `public/perfume bg/`, `public/ui layout/`, orphan banner & 6 unused portraits) and removed leftover `padding-bottom: 46px` from [`index.css`](./src/index.css) after the bottom marquee was retired.
+4. **Unused Media Dumps & Stale Body Padding**: Removed ~26 MB of unreferenced UUID dumps (`public/perfume/`, `public/perfume bg/`, `public/ui layout/`, orphan banner & 6 unused portraits) and removed leftover `padding-bottom: 46px` from [`index.css`](../../src/index.css) after the bottom marquee was retired.
 5. **Mobile Overflow Fix**: Added `overflow-x: clip` on `html`, `body`, and `.hero` plus mobile `Hero.css` pill sizing so `Blue Wave` no longer wraps awkwardly and mobile layouts fit cleanly at `390×844`.
 6. **Environment Variables**: Verified zero `import.meta.env` / `process.env` references in the source; no `.env.example` is required until backend integrations are introduced.
 

@@ -46,7 +46,7 @@
 
 ## 5. What Needs Better Assets (Verified Gaps)
 
-- **Inherited Label Mismatch:** Raster bottle images in `public/images/perfume/*.png` still display the legacy label wordmark `"Fruitivo."` (`RUBY PASSION EAU DE PAREUM` typo printed on raster PNG artwork for Ruby Passion & Lavender Blossom), and `public/banner/` contains embedded background copy. Since Rule 8 forbids replacing good images without justification or fabricating unapproved assets, existing cutouts are enhanced cleanly via architectural studio lighting, layered drop-shadows, and scrim composition, while raster label replacement is formally logged in `OWNER_ACTIONS.md`.
+- **Inherited Label Mismatch:** Raster bottle images in `public/images/perfume/*.png` still display the legacy label wordmark `"Fruitivo."` (`RUBY PASSION EAU DE PAREUM` typo printed on raster PNG artwork for Ruby Passion & Lavender Blossom), and `public/banner/` contains embedded background copy. Since Rule 8 forbids replacing good images without justification or fabricating unapproved assets, existing cutouts are enhanced cleanly via architectural studio lighting, layered drop-shadows, and scrim composition, while raster label replacement is formally logged in [`docs/release/owner-actions.md`](../release/owner-actions.md).
 
 ---
 
@@ -74,4 +74,4 @@
 
 - **Focus & ARIA Hygiene:** Add `:focus-visible` gilt-gold focus rings across all interactive buttons/links/inputs, Escape-key dismissal + `aria-modal="true"` on `CartDrawer`, proper `aria-pressed` states on Hero scent pills and arrows, and `aria-expanded` on mobile burger menu & Mood cards.
 - **Image Loading Reliability:** Add explicit `decoding="async"` / `loading="eager"` on active Hero visual (`loading="lazy"` below-fold where safe—excluding the 4 Best Sellers bottles needed synchronously for GSAP rect measurement).
-- **External Owner Dependencies (Non-Fabricated):** Payment gateway keys, real SKU inventory/pricing sign-off, commercial photography replacement (`"Fruitivo."` raster labels), and real newsletter/order APIs remain clearly scoped in `OWNER_ACTIONS.md`.
+- **External Owner Dependencies (Non-Fabricated):** Payment gateway keys, real SKU inventory/pricing sign-off, commercial photography replacement (`"Fruitivo."` raster labels), and real newsletter/order APIs remain clearly scoped in [`docs/release/owner-actions.md`](../release/owner-actions.md).

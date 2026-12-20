@@ -8,8 +8,8 @@ This document records every visual, typographic, and photographic asset bundled 
 
 | Typeface | Role | Source | License |
 | :--- | :--- | :--- | :--- |
-| **Caveat** (`500`, `600`, `700`) | Display & section headings (`h1`–`h4`) | Google Fonts ([`index.html`](../index.html)) | SIL Open Font License (OFL 1.1) |
-| **Poppins** (`400`, `500`, `600`, `700`) | Body text, buttons, navigation & INR pricing | Google Fonts ([`index.html`](../index.html)) | SIL Open Font License (OFL 1.1) |
+| **Caveat** (`500`, `600`, `700`) | Display & section headings (`h1`–`h4`) | Google Fonts ([`index.html`](../../index.html)) | SIL Open Font License (OFL 1.1) |
+| **Poppins** (`400`, `500`, `600`, `700`) | Body text, buttons, navigation & INR pricing | Google Fonts ([`index.html`](../../index.html)) | SIL Open Font License (OFL 1.1) |
 
 ---
 
@@ -37,7 +37,7 @@ This document records every visual, typographic, and photographic asset bundled 
 
 ## 4. Application Screenshots (`docs/screenshots/`)
 
-All screenshots inside [`docs/screenshots/`](./screenshots/) are original browser captures rendered locally from `http://localhost:5173/` (`1440×900` desktop and `390×844` mobile viewports) via Playwright Chromium and converted to `.webp` solely for repository documentation.
+All screenshots inside [`docs/screenshots/`](../screenshots/) (`desktop/` and `mobile/`) are original browser captures rendered locally from `http://localhost:5173/` (`1440×900` desktop and `390×844` mobile viewports) via Playwright Chromium and converted to `.webp` solely for repository documentation.
 
 ---
 

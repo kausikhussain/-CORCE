@@ -24,7 +24,7 @@ Executed `node --test tests/pricing.test.mjs` — **8 / 8 tests passed across 3 
 
 ## 2. Static Linting (`npm run lint`)
 
-Executed `eslint .` against [`eslint.config.js`](./eslint.config.js):
+Executed `eslint .` against [`eslint.config.js`](../../eslint.config.js):
 - **Result:** **0 errors, 0 warnings** across all JSX components, stores, utilities, and `tests/pricing.test.mjs`.
 
 ---

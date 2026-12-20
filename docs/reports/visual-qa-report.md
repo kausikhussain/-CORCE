@@ -38,6 +38,6 @@ Inspected across all 7 required breakpoints with `0` broken images and `0` horiz
 
 ## 3. Remaining Visual Limitations
 
-1. **Legacy Raster Label on Bottle PNGs (`public/images/perfume/`):** Product PNG artwork embeds `"Fruitivo."` (and `"EAU DE PAREUM"` spelling on Ruby/Lavender rasters) inside baked photographic pixels, which cannot be altered cleanly via CSS without degrading glass transparency/refraction (documented for replacement in `OWNER_ACTIONS.md`).
+1. **Legacy Raster Label on Bottle PNGs (`public/images/perfume/`):** Product PNG artwork embeds `"Fruitivo."` (and `"EAU DE PAREUM"` spelling on Ruby/Lavender rasters) inside baked photographic pixels, which cannot be altered cleanly via CSS without degrading glass transparency/refraction (documented for replacement in [`docs/release/owner-actions.md`](../release/owner-actions.md)).
 2. **External Commercial Bottle Logos in Mood Portraits (`public/people/`):** Some inherited portrait scenes show third-party branded flacons. Replaced photography is recommended prior to commercial deployment.
 3. **Hero Arch Crop on Shortest Mobile Screen (`320 × 568`):** To keep headline, description, note chips, both CTA buttons, and `< 01 / 04 >` controls above the fold at `568px` height, the botanical arch begins immediately below the pager (full bottle revealed on slight scroll).

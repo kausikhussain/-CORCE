@@ -36,4 +36,4 @@ Pre-publication verification performed against `e:\Perfume\perfume-source` befor
 ## 5. Honest Documentation & Claims Audit
 - [x] All screenshots in `docs/screenshots/` captured live from `localhost:5173` and visually inspected.
 - [x] Unverified production, clinical review (`4.9 / 5`, `2,400+ verified reviews`), and real checkout email/reservation claims replaced or clearly labeled as conceptual demos.
-- [x] [`README.md`](./README.md), [`PROJECT_AUDIT.md`](./PROJECT_AUDIT.md), and [`docs/ASSET_CREDITS.md`](./docs/ASSET_CREDITS.md) reviewed and synchronized with actual code.
+- [x] [`README.md`](../../README.md), [`docs/reports/project-audit.md`](../reports/project-audit.md), and [`docs/assets/asset-credits.md`](../assets/asset-credits.md) reviewed and synchronized with actual code.

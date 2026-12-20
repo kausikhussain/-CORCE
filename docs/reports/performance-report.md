@@ -7,7 +7,7 @@
 
 ## 1. Production Bundle Analysis (`vite build`)
 
-`npm run build` completed cleanly in **`1.53s`** across `470` transformed modules with Rollup manual vendor chunk splitting configured in [`vite.config.js`](./vite.config.js):
+`npm run build` completed cleanly in **`1.53s`** across `470` transformed modules with Rollup manual vendor chunk splitting configured in [`vite.config.js`](../../vite.config.js):
 
 | Build Artifact | Uncompressed Size | Gzip Transfer Size | Contents / Purpose |
 | :--- | :---: | :---: | :--- |

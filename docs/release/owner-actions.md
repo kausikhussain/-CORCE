@@ -9,7 +9,7 @@ This repository runs locally as an interactive luxury storefront concept with ze
 - **Replace Legacy Bottle Label Raster Artwork (`public/images/perfume/*.png`):**  
   The inherited product bottle PNGs (`ruby-passion-bottle.png`, `oud-wood-bottle.png`, `lavender-blossom-bottle.png`, `blue-wave-bottle.png`) and botanical scene PNGs (`*-bg.png`) visually print the legacy label text **"Fruitivo."** (along with `"EAU DE PAREUM"` spelling on Ruby Passion and Lavender Blossom artwork). Replace these with photography or studio renders bearing **ÉCORCE Parfums** branding.
 - **Replace Inherited Promotional & Editorial Stock Photography (`public/banner/`, `public/people/`, `public/reviews/`):**  
-  Several inherited images depict external commercial fragrances (e.g., *Elie Saab*, *Sauvage*, *Versace* / third-party flacons) and lack documented stock-license receipts (`docs/ASSET_CREDITS.md`). Substitute with licensed studio photography or original campaign stills before public commercial deployment.
+  Several inherited images depict external commercial fragrances (e.g., *Elie Saab*, *Sauvage*, *Versace* / third-party flacons) and lack documented stock-license receipts ([`docs/assets/asset-credits.md`](../assets/asset-credits.md)). Substitute with licensed studio photography or original campaign stills before public commercial deployment.
 
 ---
 

@@ -21,6 +21,9 @@ pnpm-debug.log*
 lerna-debug.log*
 .playwright-qa/
 
+# Vercel local link
+.vercel/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
