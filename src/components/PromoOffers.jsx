@@ -57,12 +57,12 @@ const PromoOffers = () => {
   }
 
   return (
-    <section className="promo-offers" ref={sectionRef}>
+    <section className="promo-offers" aria-label="Promotional Previews" ref={sectionRef}>
       <div className="promo-offers-grid">
         {TILES.map((t) => (
           <div className="promo-tile" key={t.heading} style={{ backgroundImage: `url('${t.image}')` }}>
-            <div className="promo-tile-overlay" />
-            <span className="promo-tile-icon">
+            <div className="promo-tile-overlay" aria-hidden="true" />
+            <span className="promo-tile-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                 {t.icon}
               </svg>
@@ -71,6 +71,7 @@ const PromoOffers = () => {
               <h3>{t.heading}</h3>
               <p>{t.body}</p>
               <button
+                type="button"
                 className="promo-tile-btn"
                 onClick={() => handleTileAction(t)}
               >

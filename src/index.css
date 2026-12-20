@@ -8,17 +8,29 @@
   --font-display: 'Caveat', cursive;
   --font-body: 'Poppins', sans-serif;
 
-  --cream: #fff;
-  --text-dark: #1c1c1c;
+  --cream: #ffffff;
+  --alabaster: #fcfaf6;
+  --sand-border: rgba(28, 22, 18, 0.1);
+  --obsidian: #0e0d0d;
+  --charcoal: #151414;
+  --text-dark: #1c1a19;
+  --gold: #d9a441;
+  --gold-soft: #e0b35a;
+  --leaf-accent: #4caf50;
 
-  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.14);
-  --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.2);
-  --shadow-lift: 0 20px 45px rgba(0, 0, 0, 0.28);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.14);
+  --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.22);
+  --shadow-lift: 0 24px 52px rgba(0, 0, 0, 0.32);
 }
 
 html {
   scroll-behavior: auto;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 html.lenis,
@@ -37,8 +49,9 @@ html.lenis body {
 body {
   font-family: var(--font-body);
   color: var(--text-dark);
-  background: #0f0f0f;
+  background: var(--obsidian);
   overflow-x: clip;
+  line-height: 1.5;
 }
 
 h1,
@@ -56,6 +69,11 @@ button {
   background: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -70,6 +88,10 @@ ul {
   list-style: none;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .social-icons {
   display: flex;
   align-items: center;
@@ -77,18 +99,31 @@ ul {
 }
 
 .social-icons-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  transition: background 0.25s ease, transform 0.25s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.28s var(--ease-luxury), border-color 0.28s var(--ease-luxury), transform 0.28s var(--ease-luxury);
 }
 
 .social-icons-btn:hover {
-  transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(217, 164, 65, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

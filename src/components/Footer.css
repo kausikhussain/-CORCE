@@ -1,20 +1,20 @@
 .footer {
-  background: #8a1220;
+  background: linear-gradient(180deg, #7c101d 0%, #610a15 100%);
   position: relative;
 }
 
 .footer-top-border {
   position: absolute;
-  top: -60px;
+  top: -58px;
   left: 0;
   width: 100%;
-  height: 90px;
+  height: 86px;
   display: block;
 }
 
 .footer-newsletter {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 48px 48px;
+  padding: 52px 48px;
 }
 
 .footer-newsletter-inner {
@@ -29,13 +29,14 @@
 
 .footer-newsletter-inner h3 {
   color: #fff;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
   margin-bottom: 4px;
 }
 
 .footer-newsletter-inner p {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.86rem;
 }
 
 .footer-form {
@@ -44,55 +45,60 @@
 }
 
 .footer-form input {
-  width: 260px;
+  width: 270px;
   padding: 13px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.18);
   color: #fff;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .footer-form input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .footer-form input:focus {
   outline: none;
-  border-color: #4caf50;
+  border-color: var(--gold-soft);
+  background: rgba(0, 0, 0, 0.28);
 }
 
 .footer-form button {
   padding: 13px 26px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--alabaster);
   color: var(--text-dark);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
   white-space: nowrap;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s var(--ease-luxury), background-color 0.25s ease;
 }
 
 .footer-form button:hover {
   transform: translateY(-2px);
+  background: var(--gold);
+  color: #141210;
 }
 
 .footer-main {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 56px 48px;
+  padding: 58px 48px;
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 32px;
 }
 
 .footer-brand p {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 0.85rem;
-  line-height: 1.6;
-  margin: 12px 0 20px;
-  max-width: 280px;
+  line-height: 1.65;
+  margin: 14px 0 22px;
+  max-width: 290px;
 }
 
 .footer-logo {
@@ -100,8 +106,9 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-body);
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
   color: #fff;
 }
 
@@ -115,23 +122,23 @@
 }
 
 .footer-logo span {
-  color: #4caf50;
+  color: var(--gold-soft);
 }
 
 .footer-logo-leaf {
   position: absolute;
   top: -8px;
-  right: -14px;
+  right: -12px;
   transform: rotate(20deg);
 }
 
 .footer-col h4 {
-  color: #fff;
+  color: var(--gold-soft);
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.16em;
   margin-bottom: 16px;
 }
 
@@ -144,8 +151,8 @@
 .footer-col a {
   position: relative;
   display: inline-block;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.86rem;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -161,31 +168,48 @@
 }
 
 .footer-bottom p {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 900px) {
+  .footer-newsletter {
+    padding: 44px 28px;
+  }
+
   .footer-main {
+    padding: 48px 28px;
     grid-template-columns: 1fr 1fr;
   }
 
   .footer-form {
+    width: 100%;
     flex-wrap: wrap;
   }
 
   .footer-form input {
     width: 100%;
+    max-width: 360px;
   }
 }
 
 @media (max-width: 560px) {
+  .footer-newsletter {
+    padding: 36px 20px;
+  }
+
   .footer-main {
+    padding: 40px 20px;
     grid-template-columns: 1fr;
   }
 
   .footer-newsletter-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-bottom {
+    padding: 20px;
   }
 }

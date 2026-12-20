@@ -33,7 +33,7 @@ const REVIEWS = [
 ]
 
 const Star = ({ filled = true }) => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill={filled ? '#e0a951' : 'none'}>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill={filled ? '#e0a951' : 'none'} aria-hidden="true">
     <path
       d="M12 2.5l2.9 6.4 7 .7-5.3 4.7 1.6 6.9-6.2-3.7-6.2 3.7 1.6-6.9L2.1 9.6l7-.7L12 2.5Z"
       stroke="#e0a951"
@@ -45,9 +45,9 @@ const Star = ({ filled = true }) => (
 
 const Reviews = () => {
   const sectionRef = useReveal([
-    { selector: '.reviews-header', y: 35, duration: 0.8 },
-    { selector: '.reviews-stats-bar', y: 40, duration: 0.8, start: 'top 85%' },
-    { selector: '.review-card', y: 60, scale: 0.92, duration: 0.7, stagger: 0.1, start: 'top 80%' },
+    { selector: '.reviews-header', y: 24, duration: 0.6 },
+    { selector: '.reviews-stats-bar', y: 24, duration: 0.6, start: 'top 88%' },
+    { selector: '.review-card', y: 32, scale: 0.97, duration: 0.55, stagger: 0.06, start: 'top 86%' },
   ])
 
   return (
@@ -86,7 +86,7 @@ const Reviews = () => {
         {REVIEWS.map((r) => (
           <div className="review-card" key={r.name}>
             <div className="review-photo-wrapper">
-              <img src={r.image} alt={r.name} className="review-photo" />
+              <img src={r.image} alt={`${r.name} — ${r.perfume} editorial portrait`} decoding="async" className="review-photo" />
               <span className="review-fragrance-tag">{r.perfume}</span>
             </div>
             <div className="review-body">

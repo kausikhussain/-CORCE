@@ -8,34 +8,40 @@ import './Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const BG_TRANSITION = { duration: 0.6, ease: 'easeInOut' }
-const SLIDE_TRANSITION = { duration: 0.65, ease: [0.32, 0.72, 0, 1] }
+const BG_TRANSITION = { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
+const SLIDE_TRANSITION = { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
 
-// Only ever one scene enters and one exits per transition, so each side's
-// start/end is computed fresh from the current `direction` - no stale
-// position carried over from an earlier, possibly different-direction move.
 const sceneVariants = {
-  enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
+  enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0.2 }),
   center: { x: '0%', opacity: 1 },
-  exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
+  exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0.2 }),
 }
 
 const Hero = () => {
   const [[index, direction], setSlide] = useState([0, 1])
+  const [isBottleInFlight, setIsBottleInFlight] = useState(false)
   const heroRef = useRef(null)
   const bottleFlyRefs = useRef({})
   const len = perfumes.length
   const current = perfumes[index]
+  const indexLabel = String(index + 1).padStart(2, '0')
 
   const goTo = (nextIndex, dir) => setSlide([nextIndex, dir])
   const prev = () => goTo((index - 1 + len) % len, -1)
   const next = () => goTo((index + 1) % len, 1)
 
-  // Flies the currently active bottle down out of the hero and into its
-  // matching (intentionally empty) Best Sellers card slot as the user
-  // scrolls - same scroll-scrubbed transform technique as the ice-cream
-  // reference Hero: animate the real element via GSAP ScrollTrigger, no
-  // clone needed.
+  const handleKeyNav = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      prev()
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      next()
+    }
+  }
+
+  // Deterministic GSAP ScrollTrigger flight from hero stage into the active
+  // fragrance's Best Sellers card pedestal on desktop/motion-enabled setups.
   useLayoutEffect(() => {
     const heroEl = heroRef.current
     const flyEl = bottleFlyRefs.current[current.id]
@@ -43,87 +49,134 @@ const Hero = () => {
       `.bs-card-img[data-perfume-id="${current.id}"]`
     )
     const card = cardImg?.closest('.bs-card')
-    if (!heroEl || !flyEl || !cardImg || !card) return
+    if (!heroEl || !flyEl || !cardImg || !card) return undefined
 
-    document.querySelectorAll('.bs-card-img').forEach((img) => {
-      img.style.opacity = ''
-    })
-    cardImg.style.opacity = '0'
-
-    let ctx
+    let mm
     let cancelled = false
-    // Wait for the crossfade to settle and web fonts to finish loading
-    // before measuring rects - a late font swap reflows the Best Sellers
-    // section's text and throws off the landing spot.
+
+    const computeFlight = () => {
+      const bottleImg = flyEl.querySelector('.hero-bottle-img')
+      const dstRect = cardImg.getBoundingClientRect()
+      const srcRect = bottleImg.getBoundingClientRect()
+      const flyElRect = flyEl.getBoundingClientRect()
+
+      // Compensate for any idle CSS translateY offset on the bottle image
+      // so the start coordinate always reflects its true resting pedestal point.
+      let ty = 0
+      const computedTransform = window.getComputedStyle(bottleImg).transform
+      if (computedTransform && computedTransform !== 'none') {
+        const matrix = new DOMMatrixReadOnly(computedTransform)
+        ty = matrix.m42
+      }
+
+      const srcCx = srcRect.left + srcRect.width / 2
+      const srcCy = srcRect.top + srcRect.height / 2 - ty
+      const dstCx = dstRect.left + dstRect.width / 2
+      const dstCy = dstRect.top + dstRect.height / 2
+      const wCx = flyElRect.left + flyElRect.width / 2
+      const wCy = flyElRect.top + flyElRect.height / 2
+      const scale = dstRect.width / srcRect.width
+
+      return {
+        x: dstCx - wCx - scale * (srcCx - wCx),
+        y: dstCy - wCy - scale * (srcCy - wCy),
+        scale,
+      }
+    }
+
     const ready = Promise.all([
-      new Promise((resolve) => setTimeout(resolve, 650)),
+      new Promise((resolve) => setTimeout(resolve, 680)),
       document.fonts?.ready ?? Promise.resolve(),
     ])
 
     ready.then(() => {
       if (cancelled) return
-      ctx = gsap.context(() => {
-        const dstRect = cardImg.getBoundingClientRect()
-        const srcRect = flyEl.querySelector('.hero-bottle-img').getBoundingClientRect()
-        const flyElRect = flyEl.getBoundingClientRect()
-        const srcCx = srcRect.left + srcRect.width / 2
-        const srcCy = srcRect.top + srcRect.height / 2
-        const dstCx = dstRect.left + dstRect.width / 2
-        const dstCy = dstRect.top + dstRect.height / 2
-        const wCx = flyElRect.left + flyElRect.width / 2
-        const wCy = flyElRect.top + flyElRect.height / 2
-        const scale = dstRect.width / srcRect.width
 
-        gsap.set(flyEl, { zIndex: 300, opacity: 1 })
+      mm = gsap.matchMedia()
+      mm.add('(min-width: 861px) and (prefers-reduced-motion: no-preference)', () => {
+        document.querySelectorAll('.bs-card-img').forEach((img) => {
+          img.style.opacity = '1'
+        })
+        cardImg.style.opacity = '0'
+        gsap.set(flyEl, { zIndex: 300, opacity: 1, x: 0, y: 0, scale: 1 })
 
-        const x = dstCx - wCx - scale * (srcCx - wCx)
-        const y = dstCy - wCy - scale * (srcCy - wCy)
+        let cached = computeFlight()
+        const onRefreshInit = () => {
+          gsap.set(flyEl, { x: 0, y: 0, scale: 1 })
+          cached = computeFlight()
+        }
+        ScrollTrigger.addEventListener('refreshInit', onRefreshInit)
 
-        gsap.to(flyEl, {
-          x,
-          y,
-          scale,
+        const tween = gsap.to(flyEl, {
+          x: () => cached.x,
+          y: () => cached.y,
+          scale: () => cached.scale,
           ease: 'none',
           scrollTrigger: {
             trigger: heroEl,
             start: 'top top',
             endTrigger: card,
-            end: 'top 140px',
+            // Completes landing cleanly once the Best Sellers card reaches upper-mid viewport
+            end: 'top 42%',
             scrub: true,
-            // Hero has no z-index of its own (so Categories' floating card
-            // can overlap its bottom edge at rest) - but that same low
-            // stacking traps the flying bottle underneath Categories mid-
-            // transit. Lift Hero above it only while actually scrubbing
-            // through the fly range, and drop it back once at either end.
+            invalidateOnRefresh: true,
             onUpdate: (self) => {
-              heroEl.style.zIndex = self.progress > 0 && self.progress < 1 ? 25 : ''
+              const flying = self.progress > 0.01 && self.progress < 1
+              setIsBottleInFlight(flying)
+              heroEl.style.zIndex = flying ? '25' : ''
             },
             onLeave: () => {
               cardImg.style.opacity = '1'
               flyEl.style.opacity = '0'
               heroEl.style.zIndex = ''
+              setIsBottleInFlight(false)
             },
             onEnterBack: () => {
               cardImg.style.opacity = '0'
               flyEl.style.opacity = '1'
+              setIsBottleInFlight(true)
+            },
+            onLeaveBack: () => {
+              cardImg.style.opacity = '0'
+              flyEl.style.opacity = '1'
+              heroEl.style.zIndex = ''
+              setIsBottleInFlight(false)
             },
           },
         })
-      }, heroEl)
+
+        return () => {
+          ScrollTrigger.removeEventListener('refreshInit', onRefreshInit)
+          tween.scrollTrigger?.kill()
+          tween.kill()
+          cardImg.style.opacity = '1'
+          flyEl.style.opacity = ''
+          heroEl.style.zIndex = ''
+          gsap.set(flyEl, { zIndex: '', x: 0, y: 0, scale: 1 })
+          setIsBottleInFlight(false)
+        }
+      })
     })
 
     return () => {
       cancelled = true
-      ctx?.revert()
-      cardImg.style.opacity = ''
+      mm?.revert()
+      cardImg.style.opacity = '1'
       flyEl.style.opacity = ''
       heroEl.style.zIndex = ''
       gsap.set(flyEl, { zIndex: '', x: 0, y: 0, scale: 1 })
+      setIsBottleInFlight(false)
     }
   }, [index, current.id])
 
   return (
-    <section id="home" className="hero" ref={heroRef}>
+    <section
+      id="home"
+      className="hero"
+      ref={heroRef}
+      onKeyDown={handleKeyNav}
+      aria-label="Signature Fragrance Hero Carousel"
+    >
       <motion.div
         className="hero-bg-layer"
         animate={{ backgroundColor: current.bgColor }}
@@ -144,10 +197,13 @@ const Hero = () => {
       <Navbar />
 
       <div className="hero-main">
-        <div className="hero-pills">
+        <div className="hero-pills" role="tablist" aria-label="Select featured fragrance">
           {perfumes.map((p) => (
             <button
               key={p.id}
+              type="button"
+              role="tab"
+              aria-selected={p.id === current.id}
               className={`hero-pill ${p.id === current.id ? 'is-current' : ''}`}
               style={p.id === current.id ? { color: current.bgColor } : undefined}
               onClick={() => {
@@ -167,10 +223,18 @@ const Hero = () => {
             animate={{ color: current.textColor }}
             transition={BG_TRANSITION}
           >
+            <div className="hero-eyebrow" aria-live="polite">
+              <span>N° {indexLabel}</span>
+              <span className="hero-eyebrow-sep" aria-hidden="true">✦</span>
+              <span>{current.name}</span>
+              <span className="hero-eyebrow-sep" aria-hidden="true">·</span>
+              <span>{current.volume}</span>
+            </div>
+
             <h1>
               <span className="hero-title-word">
                 Nature&apos;s
-                <svg className="hero-title-leaf" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <svg className="hero-title-leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14Z" fill="#4CAF50" />
                 </svg>
               </span>{' '}
@@ -178,12 +242,32 @@ const Hero = () => {
               <br />
               Fragrance
             </h1>
-            <motion.p animate={{ color: current.subTextColor }} transition={BG_TRANSITION}>
-              Inspired by pure woods, florals, and maritime botanicals —
-              explore four signature fragrance concepts.
-            </motion.p>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="hero-description" style={{ color: current.subTextColor }}>
+                  {current.description}
+                </p>
+
+                <ul className="hero-notes-row" aria-label={`${current.name} notes`}>
+                  {current.notes.map((note) => (
+                    <li key={note} className="hero-note-chip">
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+
             <div className="hero-actions">
               <button
+                type="button"
                 className="btn btn-cream"
                 style={{ color: current.bgColor }}
                 onClick={() => {
@@ -194,6 +278,7 @@ const Hero = () => {
                 Shop Best Sellers
               </button>
               <button
+                type="button"
                 className="btn btn-outline"
                 onClick={() => {
                   const target = document.querySelector('#mood-selector')
@@ -205,16 +290,16 @@ const Hero = () => {
             </div>
 
             <div className="hero-nav">
-              <button className="hero-arrow" onClick={prev} aria-label="Previous fragrance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <button type="button" className="hero-arrow" onClick={prev} aria-label="Previous fragrance">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <span className="hero-nav-count">
-                {String(index + 1).padStart(2, '0')} / {String(len).padStart(2, '0')}
+              <span className="hero-nav-count tabular-nums">
+                {indexLabel} / {String(len).padStart(2, '0')}
               </span>
-              <button className="hero-arrow" onClick={next} aria-label="Next fragrance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <button type="button" className="hero-arrow" onClick={next} aria-label="Next fragrance">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
@@ -228,7 +313,7 @@ const Hero = () => {
                   <motion.img
                     key={current.id}
                     src={current.scene}
-                    alt=""
+                    alt={`${current.name} botanical backdrop`}
                     className="hero-scene-img"
                     custom={direction}
                     variants={sceneVariants}
@@ -240,7 +325,9 @@ const Hero = () => {
                 </AnimatePresence>
               </div>
 
-              <div className="hero-visual-bottle-layer">
+              <div className="hero-visual-plinth-shadow" aria-hidden="true" />
+
+              <div className={`hero-visual-bottle-layer ${isBottleInFlight ? 'is-flying' : ''}`}>
                 {perfumes.map((p, i) => (
                   <div
                     key={p.id}
@@ -251,9 +338,10 @@ const Hero = () => {
                     <motion.img
                       src={p.bottle}
                       alt={p.name}
+                      decoding="async"
                       className={`hero-bottle-img ${!p.bottleIsCutout ? 'is-masked' : ''}`}
                       animate={{ opacity: i === index ? 1 : 0 }}
-                      transition={{ duration: 0 }}
+                      transition={{ duration: 0.12 }}
                     />
                   </div>
                 ))}
@@ -262,7 +350,7 @@ const Hero = () => {
 
             <div className="hero-badges">
               <div className={`hero-badge ${current.accent === 'purple' ? 'is-purple' : ''}`}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14Z" className="hero-badge-icon-leaf" />
                 </svg>
                 <span>
@@ -272,7 +360,7 @@ const Hero = () => {
                 </span>
               </div>
               <div className={`hero-badge ${current.accent === 'purple' ? 'is-purple' : ''}`}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
                     d="M12 3c3.5 4 6 7.4 6 10.5A6 6 0 1 1 6 13.5C6 10.4 8.5 7 12 3Z"
                     className="hero-badge-icon-drop"

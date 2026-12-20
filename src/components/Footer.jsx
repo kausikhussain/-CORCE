@@ -8,14 +8,16 @@ const Footer = () => {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const sectionRef = useReveal([
-    { selector: '.footer-newsletter-inner', y: 40, duration: 0.8, start: 'top 92%' },
-    { selector: '.footer-col', y: 40, duration: 0.7, stagger: 0.1, start: 'top 92%' },
+    { selector: '.footer-newsletter-inner', y: 30, duration: 0.7, start: 'top 92%' },
+    { selector: '.footer-col', y: 30, duration: 0.65, stagger: 0.08, start: 'top 92%' },
   ])
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!email) return
+    const clean = email.trim()
+    if (!clean) return
     setSubscribed(true)
+    setEmail('')
   }
 
   return (
@@ -28,13 +30,14 @@ const Footer = () => {
       >
         <path
           d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,42.7C672,32,768,32,864,42.7C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"
-          fill="#8a1220"
+          fill="#7c101d"
         />
       </svg>
+
       <div className="footer-newsletter">
         <div className="footer-newsletter-inner">
           <div>
-            <h3>Journal & Seasonal Notes</h3>
+            <h3>Journal &amp; Seasonal Notes</h3>
             <p>Interactive newsletter UI preview (no email is transmitted).</p>
           </div>
           <form className="footer-form" onSubmit={handleSubmit}>
@@ -43,7 +46,10 @@ const Footer = () => {
               required
               placeholder="Enter your email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value)
+                if (subscribed) setSubscribed(false)
+              }}
               aria-label="Email address"
             />
             <button type="submit">{subscribed ? 'Subscribed (Demo) ✓' : 'Subscribe'}</button>
@@ -56,11 +62,11 @@ const Footer = () => {
           <a href="#home" className="footer-logo">
             ÉCORCE
             <span>.</span>
-            <svg className="footer-logo-leaf" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <svg className="footer-logo-leaf" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14Z" fill="#4CAF50" />
             </svg>
           </a>
-          <p>Botanical fragrance showcase concept with an interactive INR bag demonstration.</p>
+          <p>Haute Parfumerie Botanique — an editorial fragrance showcase with an interactive INR bag demonstration.</p>
           <SocialIcons className="footer-socials" />
         </div>
 

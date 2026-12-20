@@ -1,40 +1,59 @@
 .bestsellers {
-  background: #0f0f0f;
-  padding: 48px 48px 100px;
+  position: relative;
+  background: radial-gradient(ellipse 80% 50% at 50% 42%, rgba(255, 245, 232, 0.04) 0%, transparent 72%), var(--obsidian);
+  padding: 64px 48px 110px;
 }
 
 .bestsellers-top {
   max-width: 1400px;
-  margin: 0 auto 90px;
+  margin: 0 auto 86px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 24px;
+}
+
+.bestsellers-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
 }
 
 .bestsellers-top h2 {
-  font-size: 2.2rem;
+  font-size: clamp(2.1rem, 3vw, 2.75rem);
   color: #fff;
+  line-height: 1.05;
   margin-bottom: 6px;
 }
 
 .bestsellers-subtitle {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.65);
-  font-weight: 300;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 400;
 }
 
 .bestsellers-viewall {
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: #fff;
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.86);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: gap 0.25s ease;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.45);
+  transition: gap 0.28s var(--ease-luxury), color 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
 }
 
 .bestsellers-viewall:hover {
-  gap: 10px;
+  gap: 12px;
+  color: var(--gold-soft);
+  border-color: var(--gold-soft);
 }
 
 .bestsellers-grid {
@@ -42,23 +61,42 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 70px 24px;
+  gap: 78px 24px;
 }
 
 .bs-card {
   position: relative;
-  background: #fff;
-  border-radius: 28px;
-  padding: 116px 20px 32px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 26px;
+  padding: 118px 22px 30px;
   text-align: center;
   overflow: visible;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.26);
+  transition: box-shadow 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
 }
 
 .bs-card:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.26);
-  transform: translateY(-4px);
+  box-shadow: 0 28px 54px rgba(0, 0, 0, 0.36);
+  transform: translateY(-5px);
+}
+
+.bs-card-aura {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 110px;
+  background: radial-gradient(ellipse at center, var(--card-accent, #6e0f1c) 0%, transparent 72%);
+  opacity: 0.14;
+  filter: blur(18px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-luxury);
+}
+
+.bs-card:hover .bs-card-aura {
+  opacity: 0.26;
 }
 
 .bs-card-media {
@@ -68,95 +106,126 @@
   right: 0;
   display: flex;
   justify-content: center;
+  pointer-events: none;
 }
 
 .bs-card-img {
   height: 170px;
   width: auto;
-  /* Override the global img{max-width:100%} so the bottle keeps its true
-     aspect ratio and can bleed above the card's own top edge. */
   max-width: none;
   -webkit-clip-path: inset(0 0 15% 0);
   clip-path: inset(0 0 15% 0);
-  filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.34));
+  transition: transform 0.4s var(--ease-luxury);
+}
+
+.bs-card:hover .bs-card-img {
+  transform: translateY(-4px) scale(1.025);
 }
 
 .bs-card-info {
   padding: 0 4px;
 }
 
-.bs-card-vol {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+.bs-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 4px;
-}
-
-.bs-card-price {
-  font-weight: 700;
-  font-size: 1.55rem;
-  color: var(--text-dark);
-  margin-bottom: 4px;
+  color: #8c8278;
+  margin-bottom: 8px;
 }
 
 .bs-card-name {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-dark);
   margin-bottom: 6px;
 }
 
 .bs-card-notes {
-  font-size: 0.8rem;
-  color: #777;
+  font-size: 0.78rem;
+  color: #6f675f;
   font-style: italic;
-  margin-bottom: 20px;
-  line-height: 1.3;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.bs-card-divider {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(28, 22, 18, 0.2), transparent);
+  margin: 0 auto 14px;
+}
+
+.bs-card-price {
+  font-weight: 700;
+  font-size: 1.38rem;
+  letter-spacing: -0.01em;
+  color: var(--text-dark);
+  margin-bottom: 18px;
 }
 
 .bs-card-add {
-  padding: 12px 28px;
+  padding: 12px 26px;
   border-radius: 999px;
-  border: none;
+  border: 1px solid transparent;
   background: var(--text-dark);
   color: #fff;
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s var(--ease-luxury), transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
   cursor: pointer;
   width: 100%;
-  max-width: 180px;
+  max-width: 192px;
 }
 
 .bs-card-add:hover {
   background: #000;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 }
 
 .bs-card-add.is-added {
-  background: #2e7d32;
+  background: #225434;
   color: #fff;
   transform: scale(0.98);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1080px) {
   .bestsellers {
-    padding: 70px 20px 80px;
+    padding: 58px 32px 96px;
   }
 
   .bestsellers-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 84px 24px;
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 720px) {
+  .bestsellers {
+    padding: 64px 20px 88px;
+  }
+
+  .bestsellers-top {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 76px;
+  }
+}
+
+@media (max-width: 540px) {
   .bestsellers-grid {
     grid-template-columns: 1fr;
-    max-width: 320px;
+    max-width: 340px;
+    gap: 82px;
   }
 }
