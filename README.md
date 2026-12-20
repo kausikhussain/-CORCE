@@ -1,170 +1,258 @@
 <div align="center">
 
-# ⚜ ÉCORCE PARFUMS ⚜
-### *Haute Parfumerie Botanique · Grasse & New Delhi*
+# ÉCORCE PARFUMS
+
+**Haute Parfumerie Botanique**  
+*Where Botanical Heritage Meets Modern Perfumery.*
+
+A scroll-driven luxury botanical fragrance e-commerce showcase featuring interactive hero bottle transitions, an India-first INR pricing engine, a mood-based scent finder, and a persistent shopping bag demonstration.
 
 <p align="center">
-  <strong>Ten extraits distilled from bark, resin & silk.</strong><br>
-  <em>An editorial, scroll-choreographed digital boutique crafted for luxury fragrance connoisseurs.</em>
+  <img src="https://img.shields.io/badge/React-19.2.7-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19.2.7" />
+  <img src="https://img.shields.io/badge/Vite-7.3.6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 7.3.6" />
+  <img src="https://img.shields.io/badge/GSAP-3.15.0-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP 3.15.0" />
+  <img src="https://img.shields.io/badge/Framer_Motion-12.42.2-FF0055?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion 12.42.2" />
+  <img src="https://img.shields.io/badge/Zustand-5.0.16-764ABC?style=for-the-badge" alt="Zustand 5.0.16" />
+  <img src="https://img.shields.io/badge/Lenis-1.3.25-111111?style=for-the-badge" alt="Lenis 1.3.25" />
+  <img src="https://img.shields.io/badge/Currency-INR_(%E2%82%B9)-D9A441?style=for-the-badge" alt="Currency INR" />
 </p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/React-19.1-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP" />
-  <img src="https://img.shields.io/badge/Framer_Motion-12.2-FF0055?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Zustand-5.0-brown?style=for-the-badge" alt="Zustand" />
-  <img src="https://img.shields.io/badge/Currency-INR_(₹)-D9A441?style=for-the-badge" alt="INR" />
-</p>
-
----
 
 </div>
 
-## ✦ The Vision
+---
 
-**ÉCORCE Parfums** (French for *bark*) explores the quiet tension between raw botanical extractions and refined Parisian haute parfumerie. Designed with the sensory rhythm of an archival editorial magazine brought to life, the experience pairs fluid physics-based motion, spatial typography, and an India-first luxury commerce engine.
-
-Every transition, from the radial hero carousel to the scrub-driven flacon landing choreography, is calculated with micro-pixel precision.
+<p align="center">
+  <img
+    src="docs/screenshots/hero-showcase.webp"
+    alt="ÉCORCE Parfums luxury fragrance homepage"
+    width="100%"
+  />
+</p>
 
 ---
 
-## ✦ Signature Olfactive Extraits
+## 01. Project Overview
 
-The boutique curates four core cold-pressed botanical extraits, each hand-poured in numbered 50ml crystal flacons:
+**ÉCORCE Parfums** is an editorial digital storefront concept built with **React 19**, **Vite**, **GSAP ScrollTrigger**, **Framer Motion**, **Lenis**, and **Zustand**.
 
-| Flacon | Identity | Olfactive Pyramid | Color Profile | Master Price (INR) |
-| :--- | :--- | :--- | :--- | :---: |
-| **01 · Ruby Passion** | *Velvet Romance* | Red Rose · Pomegranate · White Musk | `#6E0F1C` · Velvet Burgundy | **₹5,999** |
-| **02 · Oud Wood** | *Resinous Depth* | Rare Oud · Smoked Sandalwood · Golden Amber | `#2E1C12` · Deep Obsidian | **₹6,999** |
-| **03 · Lavender Blossom** | *Calming Sillage* | Fresh-Cut Lavender · Eucalyptus · White Petals | `#756BC4` · Lilac Mist | **₹5,499** |
-| **04 · Blue Wave** | *Aquatic Marine* | Sea Breeze · Calabrian Bergamot · Blue Musk | `#123F5E` · Abyssal Marine | **₹6,499** |
-
----
-
-## ✦ Creative & Technical Highlights
-
-### 1. Spatial Motion & Scroll Choreography
-- **GSAP ScrollTrigger Interpolation**: The active hero bottle physically uncouples from the 2D stage upon scroll and scrub-flies with seamless dynamic 3D translation directly into its matching Best Sellers card aperture.
-- **Lenis Kinetic Inertia**: Silky, momentum-conserving smooth scroll synchronized to browser repaint ticks.
-- **Bi-directional Color Transitions**: Fluid background and ambient illumination shifts driven by Framer Motion scene variants when browsing extraits.
-
-### 2. Complete Indian Rupee (INR) Commerce Architecture
-- **Centralized Engine (`src/data/pricing.js`)**: Pure integer rupee pricing architecture guaranteeing zero floating-point rounding discrepancies.
-- **Official Formatting**: Adheres to the Indian numbering system (`₹5,999`, `₹12,500`, `₹1,25,000`) via `Intl.NumberFormat('en-IN')`.
-- **Slide-Over Shopping Bag (`src/components/CartDrawer.jsx`)**:
-  - Real-time reactive state powered by **Zustand**.
-  - Dynamic **Free Express Shipping Progress Bar** calibrated to the ₹5,000 threshold.
-  - Active promotional code engine verifying privilege coupons (`ECORCE20`).
-  - Simulated checkout with loading feedback, unique order reservation ID generation (`#FRU-XXXXXX`), and celebratory confetti particle physics.
-
-### 3. Interactive Fragrance Mood Finder
-- Accordion selector matching 7 human personas (*The Romantic*, *The Magnetic*, *The Icon*, *The Free Spirit*, *The Adventurer*, *The Seductress*, *The Rebel*) to their exact olfactory pairing with instant one-click bag addition.
-
-### 4. Consolidated Social Proof & Verification
-- Unified customer evaluation matrix integrating **4.9 / 5.0 Average Customer Score**, **2,400+ Verified Five-Star Reviews**, and **100% Cruelty-Free Botanical Guarantee**.
+Key design and engineering characteristics implemented in this repository:
+- **Editorial Visual Direction:** Full-viewport arched scent backdrops paired with handwritten display typography (`Caveat`), crisp geometric body copy (`Poppins`), and dynamic color theming per fragrance.
+- **Four Signature Fragrance Concepts:** *Ruby Passion*, *Oud Wood*, *Lavender Blossom*, and *Blue Wave*, each configured cleanly in centralized data modules.
+- **Scroll-Driven Choreography:** Using GSAP `ScrollTrigger` paired with Lenis smooth scroll, the active bottle smoothly interpolates from the Hero showcase directly into its catalog card aperture inside **Best Sellers**.
+- **India-First INR Architecture:** Every price, threshold progress bar, coupon deduction, and bag total is driven by a centralized Indian Rupee (`₹`) formatter (`Intl.NumberFormat("en-IN")`).
+- **Interactive Shopping Experience:** A persistent slide-over shopping bag handles item additions, quantity updates, sample promo code validation, shipping threshold previews, and a client-side checkout simulation.
 
 ---
 
-## ✦ Architecture & Project Topology
+## 02. Signature Fragrance Collection
 
-```
-perfume-source/
+All catalogue prices below are centrally managed in [`src/data/pricing.js`](src/data/pricing.js) as configurable demonstration values for this concept storefront (`50 ml` Eau de Parfum format previews):
+
+| Fragrance | Identity | Concept Scent Notes | Price (INR) |
+| :--- | :--- | :--- | ---: |
+| **Ruby Passion** | Velvet Romance | Red Rose · Pomegranate · Musk | **₹5,999** |
+| **Oud Wood** | Resinous Depth | Oud · Sandalwood · Amber | **₹6,999** |
+| **Lavender Blossom** | Calming Sillage | Lavender · Eucalyptus · White Petals | **₹5,499** |
+| **Blue Wave** | Aquatic Marine | Sea Breeze · Bergamot · Blue Musk | **₹6,499** |
+
+---
+
+## 03. Core Features
+
+### Functional Client-Side Features
+- **Interactive Hero Carousel (`Hero.jsx`):** Switch scents via pill buttons or arrow navigation with synchronized background palettes, circular accents, and crossfading scenes.
+- **Scroll-Scrub Bottle Transition (`Hero.jsx`):** Physically transitions the selected hero bottle downward into Card 1 of `#best-sellers` using scroll progress measurements.
+- **Best Sellers Catalogue (`BestSellers.jsx`):** 4-column responsive product grid displaying INR prices, olfactive notes, and reactive *Add to Bag* controls with instant feedback (`Added ✓`).
+- **Fragrance Mood Finder (`MoodSelector.jsx`):** Keyboard-accessible 7-panel horizontal/vertical accordion mapping mood archetypes (*The Romantic*, *The Magnetic*, *The Icon*, etc.) to matching scents with direct bag addition.
+- **INR Shopping Bag (`CartDrawer.jsx` + `useCartStore.js`):** Slide-over bag with quantity adjustment, item removal, live shipping threshold progress bar (`₹5,000`), promo code support (`ECORCE20`), and automatic `localStorage` persistence (`ecorce-bag-storage`).
+- **Responsive Navigation (`Navbar.jsx`):** Smooth anchor scrolling (`#home`, `#best-sellers`, `#mood-selector`, `#reviews`, `#footer`), live cart count badge, and mobile hamburger menu.
+
+### Simulated / Concept Demonstrations
+- **Demo Checkout Flow (`CartDrawer.jsx`):** Clicking *Simulate Order* runs a client-side loading timer, emits celebratory confetti via `canvas-confetti`, clears the bag, and renders a local demonstration reference (`#DEMO-EC-XXXXXX`) without processing any real payment or creating a backend order.
+- **Curated Olfactive Impressions (`Reviews.jsx`):** Illustrative sample scent impressions labeled explicitly as placeholder concept profiles rather than verified retail buyer reviews.
+- **Journal Newsletter Form (`Footer.jsx`):** Demonstrates email input validation and instant confirmation state without transmitting data to a mailing service.
+
+---
+
+## 04. Visual Showcase
+
+Real screenshots captured directly from the running application (`1440×900` desktop and `390×844` mobile viewports):
+
+### Interactive Hero Themes Across All Four Scents
+| Ruby Passion (`#6E0F1C`) | Oud Wood (`#2E1C12`) |
+| :---: | :---: |
+| ![Ruby Passion](docs/screenshots/hero-showcase.webp) | ![Oud Wood](docs/screenshots/oud-wood.webp) |
+| **Lavender Blossom (`#756BC4`)** | **Blue Wave (`#123F5E`)** |
+| ![Lavender Blossom](docs/screenshots/lavender-blossom.webp) | ![Blue Wave](docs/screenshots/blue-wave.webp) |
+
+### Catalogue, Discovery, Editorial Profiles & Bag
+| Best Sellers Grid (INR) | Fragrance Mood Finder |
+| :---: | :---: |
+| ![Best Sellers](docs/screenshots/best-sellers.webp) | ![Mood Finder](docs/screenshots/mood-finder.webp) |
+| **Olfactive Impressions (Concept Demo)** | **Interactive INR Shopping Bag** |
+| ![Editorial Experience](docs/screenshots/editorial-experience.webp) | ![Shopping Bag](docs/screenshots/shopping-bag.webp) |
+
+### Responsive Mobile Experience (`390 × 844`)
+<p align="center">
+  <img src="docs/screenshots/mobile-experience.webp" alt="ÉCORCE Parfums mobile responsive view" width="320" />
+</p>
+
+---
+
+## 05. Technology Stack
+
+Exact package versions verified in [`package.json`](package.json) and [`package-lock.json`](package-lock.json):
+
+| Layer | Technology | Installed Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **UI Framework** | React & React DOM | `19.2.7` | Component architecture & concurrent UI rendering |
+| **Build Tool** | Vite & `@vitejs/plugin-react` | `7.3.6` / `5.2.0` | Fast HMR dev server & chunk-split Rollup bundling |
+| **Scroll Choreography** | GSAP + ScrollTrigger | `3.15.0` | Scroll-scrub hero-to-card bottle flight & reveals |
+| **Smooth Scroll** | Lenis | `1.3.25` | Smooth scroll inertia synced to GSAP ticker |
+| **Transitions** | Framer Motion | `12.42.2` | Hero scene crossfades & dynamic theme color morphs |
+| **State Management** | Zustand (`persist`) | `5.0.16` | Persistent shopping bag state & live calculations |
+| **Micro-Interactions** | `canvas-confetti` / `react-icons` | `1.9.4` / `5.7.0` | Demo checkout confetti & Mood Finder iconography |
+| **Quality Tooling** | ESLint 9 + Node `test` runner | `9.39.4` / Node 22 | Linting & native INR calculation unit tests |
+
+---
+
+## 06. Project Architecture
+
+```text
+-CORCE/
+├── docs/
+│   ├── ASSET_CREDITS.md           # Typography, icons, media licensing & replacement notes
+│   └── screenshots/               # Desktop (1440×900) & Mobile (390×844) .webp captures
 ├── public/
-│   ├── banner/             # Editorial campaigns & promotional imagery
-│   ├── images/perfume/     # High-resolution flacons & ambient backdrops
-│   ├── people/             # Mood selector editorial portraits
-│   └── reviews/            # Verified customer social proof photography
+│   ├── banner/                    # Promotional card background imagery (2 PNGs)
+│   ├── images/perfume/            # Bottle cutouts & ambient botanical scenes (8 PNGs)
+│   ├── people/                    # Mood Finder accordion portraits (7 JPGs)
+│   └── reviews/                   # Concept profile portraits (4 JPGs)
+├── scripts/
+│   └── check-attribution.ps1      # Pre-flight Windows Git identity & fork verification script
 ├── src/
 │   ├── components/
-│   │   ├── BestSellers.jsx # Catalog grid with real-time Add-to-Bag actions
-│   │   ├── CartDrawer.jsx  # Slide-over luxury shopping bag & checkout demo
-│   │   ├── Footer.jsx      # Brand provenance, newsletter & atelier navigation
-│   │   ├── Hero.jsx        # Radial carousel with GSAP scroll-scrub bottle flight
-│   │   ├── Loader.jsx      # Minimalist 400ms entrance splash
-│   │   ├── MoodSelector.jsx# Interactive persona-to-extrait discovery engine
-│   │   ├── Navbar.jsx      # Floating navigation with dynamic cart badge counter
-│   │   ├── PromoOffers.jsx # Complimentary shipping & privilege promo banners
-│   │   ├── Reviews.jsx     # Curated customer love & trust metric bar
-│   │   └── SocialIcons.jsx # Atelier social connection links
+│   │   ├── BestSellers.jsx / .css # Catalogue grid wired to Zustand INR bag
+│   │   ├── CartDrawer.jsx / .css  # Slide-over shopping bag drawer & demo checkout
+│   │   ├── Footer.jsx / .css      # Footer navigation links & demo newsletter form
+│   │   ├── Hero.jsx / .css        # Scent carousel, arch stage & GSAP bottle scrub
+│   │   ├── Loader.jsx / .css      # Brief entrance splash overlay
+│   │   ├── MoodSelector.jsx / .css# Keyboard-accessible 7-card mood matcher
+│   │   ├── Navbar.jsx / .css      # Top bar, smooth anchor links & live bag badge
+│   │   ├── PromoOffers.jsx / .css # Promo & shipping-tier triggers
+│   │   ├── Reviews.jsx / .css     # Concept scent profiles & demo metrics
+│   │   └── SocialIcons.jsx        # Non-navigating demo social controls
 │   ├── data/
-│   │   ├── perfumes.js     # Botanical specifications, notes & imagery
-│   │   └── pricing.js      # Centralized INR pricing, shipping & promo engine
+│   │   ├── perfumes.js            # Four concept fragrance metadata & palette themes
+│   │   └── pricing.js             # Centralized INR formatter & configurable demo prices
 │   ├── lib/
-│   │   ├── useLenis.js     # Momentum-based smooth scroll synchronization
-│   │   └── useReveal.js    # Intersection observer reveal triggers
+│   │   ├── useLenis.js            # Lenis + GSAP ticker bridge
+│   │   └── useReveal.js           # Section scroll-reveal animation hook
 │   ├── store/
-│   │   └── useCartStore.js # Zustand global cart state & mathematical totals
-│   ├── App.jsx             # Master view assembler
-│   ├── index.css           # Design tokens, typography & CSS reset
-│   └── main.jsx            # Application mount point
-├── index.html              # HTML5 entry & Google Font preconnects
-├── package.json            # Manifest & clean production dependencies
-└── vite.config.js          # Vite build optimization configuration
+│   │   └── useCartStore.js        # Persisted Zustand bag store & pure total calculator
+│   ├── App.jsx                    # Application section layout
+│   ├── index.css                  # Typography tokens, reset & responsive overflow clip
+│   └── main.jsx                   # React DOM entry point
+├── tests/
+│   └── pricing.test.mjs           # Unit tests for formatINR & cart calculations
+├── eslint.config.js               # Flat ESLint 9 configuration
+├── index.html                     # HTML entry document with Google Fonts links
+├── package.json                   # Project scripts & verified dependencies
+├── package-lock.json              # Locked dependency tree
+├── PROJECT_AUDIT.md               # Honest technical audit & known limitations
+├── RELEASE_CHECKLIST.md           # Pre-release verification log
+└── vite.config.js                 # Vite bundling config with vendor chunk splitting
 ```
 
 ---
 
-## ✦ Design System & Palette
-
-| Token | Hex Code | Visual Tone | Application |
-| :--- | :---: | :--- | :--- |
-| **Burgundy Velvet** | `#6E0F1C` | Warm, opulent, romantic | Ruby Passion stage & luxury accents |
-| **Smoky Oud** | `#2E1C12` | Earthy, resinous, dark | Oud Wood stage & nocturnal backdrop |
-| **Lavender Haze** | `#756BC4` | Calming, powdery, floral | Lavender Blossom ambient illumination |
-| **Abyssal Marine** | `#123F5E` | Deep ocean, fresh, crisp | Blue Wave stage & aquatic horizon |
-| **Gilt Gold** | `#E0A951` | Regal, metallic, warm | Verified ratings, badges & highlights |
-| **Alabaster Linen**| `#FBF8F5` | Natural, soft, tactile | Pill badges, cards & typography |
-| **Obsidian Noir**  | `#141414` | Quiet, grounded, modern | Dark mode canvas, card borders & plinths |
-
----
-
-## ✦ Installation & Local Development
+## 07. Installation & Local Development
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **Package Manager**: `npm` (v9+) or `pnpm`
+- **Node.js** `v18.0+` (verified on Node `v22`)
+- **npm** `v9+`
 
-### 1. Clone & Navigate
 ```bash
-git clone https://github.com/kausikhussain/perfume-ecorce-showcase.git
-cd perfume-ecorce-showcase
-```
+git clone https://github.com/kausikhussain/-CORCE.git
 
-### 2. Install Dependencies
-```bash
+cd -CORCE
+
 npm install
-```
 
-### 3. Launch Development Server
-```bash
 npm run dev
 ```
-Open **[http://localhost:5173](http://localhost:5173)** in your browser to experience the boutique live.
 
-### 4. Production Build & Preview
+Open **[http://localhost:5173](http://localhost:5173)** to run the local boutique experience.
+
+---
+
+## 08. Production Build & Verification
+
+Supported project scripts defined in [`package.json`](package.json):
+
 ```bash
-# Compile optimized bundle
+# Run ESLint across source and test files
+npm run lint
+
+# Run INR currency & shopping bag unit tests
+npm run test
+
+# Compile optimized production bundle into dist/
 npm run build
 
-# Preview production build locally
+# Serve the compiled production build locally
 npm run preview
 ```
 
----
-
-## ✦ Verification & Quality Benchmarks
-
-- **Zero Console Errors**: Impeccable runtime performance across Chromium, WebKit, and Gecko.
-- **Production Bundle**: Minified and tree-shaken with Vite in under 5 seconds.
-- **Complete INR Integrity**: Zero untranslated dollar (`$`) symbols anywhere on the interface.
-- **Responsive Geometry**: Fully adaptive grid and slide-over panels optimized from 320px mobile viewports to 4K ultra-wide monitors.
+> **Environment Configuration:** Inspecting the codebase confirms **zero** `import.meta.env` or `process.env` environment variables are currently consumed. Therefore, no `.env` file or secret key configuration is required to run locally or build. If future payment or analytics providers are connected, keep secret keys strictly server-side outside the `VITE_` client prefix.
 
 ---
 
-<div align="center">
+## 09. Pricing & Currency (INR)
 
-*Distilled with passion in Grasse, France. Localized for India.*  
-**© 2026 ÉCORCE Parfums. All rights reserved.**
+All monetary displays are centralized inside [`src/data/pricing.js`](src/data/pricing.js) and formatted with the Indian English locale:
 
-</div>
+```javascript
+const inrFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+})
+```
+
+- Handles Indian grouping rules (`₹999`, `₹5,999`, `₹12,500`, `₹1,25,000`).
+- Zero foreign currency symbols (`$`, `€`, `£`) are rendered anywhere in the interface.
+- Product prices, sample promo rules (`ECORCE20` = 20% off), and shipping thresholds (`₹5,000` tier, `₹450` standard estimate) are centrally configurable constants intended strictly as UI demonstration figures—not verified commercial retail pricing or tax calculations.
+
+---
+
+## 10. Assets & Credits
+
+Third-party fonts (`Caveat`, `Poppins` via Google Fonts under SIL OFL), icon libraries (`react-icons`), and inherited image assets in `public/` are documented completely in [`docs/ASSET_CREDITS.md`](docs/ASSET_CREDITS.md). Note that inherited photography includes unverified stock images depicting external perfume bottles and legacy `"Fruitivo."` raster bottle label artwork; commercial deployment requires replacing these media files with licensed brand assets.
+
+---
+
+## 11. Commerce & Integration Status
+
+| Capability | Current Status | Implementation Notes |
+| :--- | :--- | :--- |
+| **Shopping Bag & Totals** | Functional (Client) | Powered by Zustand + `calculateCartTotals`, persisted across reloads in `localStorage` |
+| **Coupon Validation** | Demo Configuration | Validates demo codes (`ECORCE20`, `FRUITIVO20`) client-side against `PROMO_CONFIG` |
+| **Shipping Calculation** | Demo Threshold Logic | Simulates free shipping above `₹5,000` and `₹450` below threshold—no carrier API |
+| **Checkout & Payment** | **Simulated UI Only** | Displays a simulated confirmation timer and demo reference (`#DEMO-EC-...`); **no real payment gateway** |
+| **Inventory & Order DB** | Not Connected | Static 4-product array; no backend API, database, inventory lock, or customer auth |
+| **Email / Order Dispatch** | Not Connected | Checkout confirmation and newsletter subscription are local UI previews only |
+
+---
+
+## 12. Independent Project Disclaimer
+
+> **ÉCORCE Parfums is an independent digital concept project. Any third-party trademarks, images or other intellectual property remain the property of their respective owners.**
+
+No affiliation with any commercial fragrance house is claimed, and no real manufacturing, laboratory distillation, payment processing, or shipping fulfilment takes place through this demonstration application.
+
+---
+
+<p align="center">
+  Additional Release Docs: <a href="PROJECT_AUDIT.md">Project Audit</a> · <a href="RELEASE_CHECKLIST.md">Release Checklist</a> · <a href="docs/ASSET_CREDITS.md">Asset Credits</a>
+</p>

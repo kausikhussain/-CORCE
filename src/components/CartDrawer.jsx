@@ -22,6 +22,7 @@ const CartDrawer = () => {
   const [promoMessage, setPromoMessage] = useState(null)
   const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [orderComplete, setOrderComplete] = useState(false)
+  const [demoOrderRef, setDemoOrderRef] = useState('')
 
   if (!isCartOpen) return null
 
@@ -48,7 +49,9 @@ const CartDrawer = () => {
   const handleCheckout = () => {
     setIsCheckingOut(true)
     setTimeout(() => {
+      const refCode = `DEMO-EC-${String(Date.now()).slice(-6)}`
       setIsCheckingOut(false)
+      setDemoOrderRef(refCode)
       setOrderComplete(true)
       clearCart()
       try {
@@ -61,12 +64,13 @@ const CartDrawer = () => {
       } catch {
         // ignore if confetti canvas unavailable
       }
-    }, 1000)
+    }, 900)
   }
 
   const handleClose = () => {
     setCartOpen(false)
     setOrderComplete(false)
+    setDemoOrderRef('')
   }
 
   return (
@@ -87,12 +91,12 @@ const CartDrawer = () => {
         <div className="cart-shipping-banner">
           {isFreeShipping ? (
             <p className="cart-shipping-text is-unlocked">
-              🎉 <strong>Free Express Shipping Across India Unlocked!</strong>
+              🎉 <strong>Complimentary Shipping Threshold Met (Demo)</strong>
             </p>
           ) : (
             <p className="cart-shipping-text">
               Add <strong>{formatINR(remainingForFreeShipping)}</strong> more for{' '}
-              <strong>Free Express Shipping</strong>
+              <strong>Complimentary Shipping Tier (Demo)</strong>
             </p>
           )}
           <div className="cart-progress-track">
@@ -108,11 +112,11 @@ const CartDrawer = () => {
           {orderComplete ? (
             <div className="cart-success">
               <div className="cart-success-icon">✓</div>
-              <h4>Thank You for Your Order!</h4>
-              <p>Your order #FRU-{Math.floor(100000 + Math.random() * 900000)} is confirmed.</p>
-              <p className="cart-success-sub">A confirmation email has been dispatched with tracking details.</p>
+              <h4>Demo Checkout Simulated</h4>
+              <p>Sample Reference <strong>#{demoOrderRef}</strong> (UI preview only).</p>
+              <p className="cart-success-sub">This is an interactive frontend demonstration — no payment was charged and no order or email was created.</p>
               <button className="btn btn-cream cart-continue-btn" onClick={handleClose}>
-                Continue Shopping
+                Continue Exploring
               </button>
             </div>
           ) : cart.length === 0 ? (
@@ -129,7 +133,7 @@ const CartDrawer = () => {
                 <circle cx="17" cy="21" r="1.4" fill="currentColor" />
               </svg>
               <h4>Your bag is empty</h4>
-              <p>Looks like you haven&apos;t added any natural fragrances yet.</p>
+              <p>Explore our four signature fragrance concepts to test the interactive INR bag.</p>
               <a
                 href="#best-sellers"
                 className="btn btn-cream cart-browse-btn"
@@ -156,7 +160,7 @@ const CartDrawer = () => {
                         ✕
                       </button>
                     </div>
-                    <span className="cart-item-volume">{item.volume || '50ml'} · Organic Essence</span>
+                    <span className="cart-item-volume">{item.volume || '50ml'} · Concept Extrait</span>
                     <div className="cart-item-bottom">
                       <div className="cart-item-qty">
                         <button
@@ -191,7 +195,7 @@ const CartDrawer = () => {
             <form className="cart-promo-form" onSubmit={handlePromoSubmit}>
               <input
                 type="text"
-                placeholder="Discount code (e.g. ECORCE20 or FRUITIVO20)"
+                placeholder="Demo promo code (e.g. ECORCE20)"
                 value={inputCode}
                 onChange={(e) => setInputCode(e.target.value)}
                 className="cart-promo-input"
@@ -229,11 +233,11 @@ const CartDrawer = () => {
                 </div>
               )}
               <div className="breakdown-row">
-                <span>Estimated Shipping</span>
+                <span>Estimated Demo Shipping</span>
                 <span>{shipping === 0 ? 'FREE' : formatINR(shipping)}</span>
               </div>
               <div className="breakdown-row breakdown-total">
-                <strong>Total (incl. GST)</strong>
+                <strong>Demo Total</strong>
                 <strong>{formatINR(total)}</strong>
               </div>
             </div>
@@ -243,9 +247,9 @@ const CartDrawer = () => {
               onClick={handleCheckout}
               disabled={isCheckingOut}
             >
-              {isCheckingOut ? 'Processing Order...' : `Proceed to Checkout · ${formatINR(total)}`}
+              {isCheckingOut ? 'Simulating Order...' : `Simulate Order · ${formatINR(total)}`}
             </button>
-            <p className="cart-guarantee">🌿 30-Day Privilege Guarantee · Complimentary Returns Across India</p>
+            <p className="cart-guarantee">✦ Interactive UI Checkout Demo · No Payment Processed</p>
           </div>
         )}
       </div>

@@ -1,4 +1,4 @@
-import { PRODUCT_PRICES_INR } from './pricing'
+import { PRODUCT_PRICES_INR } from './pricing.js'
 
 const BOTTLE_PATH = '/images/perfume'
 

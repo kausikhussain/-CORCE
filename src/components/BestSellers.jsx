@@ -28,7 +28,7 @@ const BestSellers = () => {
       <div className="bestsellers-top">
         <div>
           <h2>Best Sellers</h2>
-          <p className="bestsellers-subtitle">Hand-crafted botanical extraits, ethically extracted</p>
+          <p className="bestsellers-subtitle">Four signature fragrance concepts in 50 ml flacon previews</p>
         </div>
         <a href="#best-sellers" className="bestsellers-viewall">
           Explore All 4 Scents <span aria-hidden="true">→</span>

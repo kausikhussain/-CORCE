@@ -1,12 +1,13 @@
 {
-  "name": "fruitivo-perfume",
+  "name": "ecorce-parfums",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test tests/pricing.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

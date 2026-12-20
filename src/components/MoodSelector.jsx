@@ -115,7 +115,7 @@ const MoodSelector = () => {
       <div className="mood-selector-header">
         <span className="mood-selector-kicker">Find Your Match</span>
         <h2>Find Your Fragrance Mood</h2>
-        <p>Every scent tells a story — select your persona to reveal its perfect organic extrait.</p>
+        <p>Every scent tells a story — select a mood card to reveal its matching fragrance concept.</p>
       </div>
 
       <div className="mood-options">
@@ -135,6 +135,12 @@ const MoodSelector = () => {
                 flex: isActive ? '7 1 0%' : '1 1 0%',
               }}
               onClick={() => setActiveIndex(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setActiveIndex(index)
+                }
+              }}
               role="button"
               tabIndex={0}
               aria-label={`Select ${mood.title}`}

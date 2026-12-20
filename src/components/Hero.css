@@ -5,6 +5,7 @@
   display: flex;
   flex-direction: column;
   padding-bottom: 24px;
+  overflow-x: clip;
 }
 
 .hero-bg-layer {
@@ -72,6 +73,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -355,6 +357,10 @@
     justify-content: center;
   }
 
+  .hero-nav {
+    justify-content: center;
+  }
+
   .hero-pills {
     top: 4px;
     right: 50%;
@@ -372,5 +378,27 @@
 
   .hero-badges {
     flex-direction: row;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-pills {
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .hero-pill {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 0.64rem;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 24px;
+    white-space: nowrap;
   }
 }

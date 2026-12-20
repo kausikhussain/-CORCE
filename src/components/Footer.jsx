@@ -19,7 +19,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="footer" ref={sectionRef}>
+    <footer className="footer" id="footer" ref={sectionRef}>
       <svg
         className="footer-top-border"
         viewBox="0 0 1440 100"
@@ -34,8 +34,8 @@ const Footer = () => {
       <div className="footer-newsletter">
         <div className="footer-newsletter-inner">
           <div>
-            <h3>Be the first to know</h3>
-            <p>New scents, restocks, and 10% off your first order.</p>
+            <h3>Journal & Seasonal Notes</h3>
+            <p>Interactive newsletter UI preview (no email is transmitted).</p>
           </div>
           <form className="footer-form" onSubmit={handleSubmit}>
             <input
@@ -46,7 +46,7 @@ const Footer = () => {
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email address"
             />
-            <button type="submit">{subscribed ? 'Subscribed ✓' : 'Subscribe'}</button>
+            <button type="submit">{subscribed ? 'Subscribed (Demo) ✓' : 'Subscribe'}</button>
           </form>
         </div>
       </div>
@@ -60,12 +60,12 @@ const Footer = () => {
               <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14Z" fill="#4CAF50" />
             </svg>
           </a>
-          <p>Nature&apos;s organic fragrance, crafted in small batches.</p>
+          <p>Botanical fragrance showcase concept with an interactive INR bag demonstration.</p>
           <SocialIcons className="footer-socials" />
         </div>
 
         <div className="footer-col">
-          <h4>Shop</h4>
+          <h4>Collection</h4>
           <ul>
             {perfumes.map((p) => (
               <li key={p.id}>
@@ -73,44 +73,44 @@ const Footer = () => {
               </li>
             ))}
             <li>
-              <a href="#best-sellers">All Fragrances</a>
+              <a href="#best-sellers">All Concepts</a>
             </li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Company</h4>
+          <h4>Explore</h4>
           <ul>
             <li>
-              <a href="#home">About Us</a>
+              <a href="#home">Hero Showcase</a>
             </li>
             <li>
-              <a href="#reviews">Reviews</a>
+              <a href="#mood-selector">Fragrance Moods</a>
             </li>
             <li>
-              <a href="#contact">Contact</a>
+              <a href="#reviews">Impressions</a>
             </li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Help</h4>
+          <h4>Notice</h4>
           <ul>
             <li>
-              <a href="#contact">Shipping</a>
+              <a href="#best-sellers">INR Pricing Demo</a>
             </li>
             <li>
-              <a href="#contact">Returns</a>
+              <a href="#reviews">Sample Showcase</a>
             </li>
             <li>
-              <a href="#contact">FAQ</a>
+              <a href="#footer">Concept Project</a>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} ÉCORCE Parfums. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} ÉCORCE Parfums Concept Showcase. Independent Portfolio Project.</p>
       </div>
     </footer>
   )

@@ -1,22 +1,32 @@
-# Logs
-logs
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs & temporary debug captures
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.playwright-qa/
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# OS & editor files
+.DS_Store
+Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj

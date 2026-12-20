@@ -1,65 +1,67 @@
 /**
- * ÉCORCE / Fruitivo Parfums — Centralized Indian Rupee (INR) Pricing Engine
- * 
- * Strict integer rupee representation using the official Indian locale (en-IN).
- * All monetary amounts across the website are sourced and formatted from this module.
+ * ÉCORCE Parfums (Concept Showcase) — Centralized Indian Rupee (INR) Pricing Engine
+ *
+ * Uses integer rupee amounts and the official Indian locale (en-IN).
+ * All prices, shipping tiers, and coupon rules below are centrally configurable
+ * demonstration values for this portfolio storefront showcase.
  */
 
-// Official INR Currency Formatter (en-IN, currency: INR, maxFractionDigits: 0)
-const inrFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
+const inrFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
   maximumFractionDigits: 0,
-});
+})
 
 /**
- * Formats any numeric rupee value into the official Indian Rupee string (e.g. ₹5,999)
+ * Formats any numeric rupee value into an Indian Rupee string (e.g. ₹5,999).
  * @param {number} amount
  * @returns {string}
  */
-export const formatINR = (amount) => inrFormatter.format(Math.round(amount || 0));
+export const formatINR = (amount) => {
+  const numeric = Number(amount)
+  if (!Number.isFinite(numeric) || numeric < 0) {
+    return inrFormatter.format(0)
+  }
+  return inrFormatter.format(Math.round(numeric))
+}
 
 /**
- * Centrally Configured Product Prices in INR (₹)
- * 
- * Mapped to the catalogue offerings.
- * These prices are centrally configurable here for direct updates.
+ * Centrally configurable demonstration catalogue prices in INR (₹).
  */
 export const PRODUCT_PRICES_INR = {
-  'ruby-passion': 5999,      // ₹5,999 (Ruby Passion — 50ml Eau de Parfum)
-  'oud-wood': 6999,          // ₹6,999 (Oud Wood — 50ml Eau de Parfum)
-  'lavender-blossom': 5499,  // ₹5,499 (Lavender Blossom — 50ml Eau de Parfum)
-  'blue-wave': 6499,         // ₹6,499 (Blue Wave — 50ml Eau de Parfum)
-};
+  'ruby-passion': 5999,
+  'oud-wood': 6999,
+  'lavender-blossom': 5499,
+  'blue-wave': 6499,
+}
 
 /**
- * Centralized Shipping & Tax Configuration (INR)
+ * Centrally configurable demonstration shipping threshold and fee (INR).
  */
 export const SHIPPING_CONFIG = {
-  freeShippingThresholdINR: 5000, // Complimentary express delivery on orders over ₹5,000
-  standardShippingFeeINR: 450,    // Standard temperature-controlled express delivery across India
-};
+  freeShippingThresholdINR: 5000,
+  standardShippingFeeINR: 450,
+}
 
 /**
- * Centralized Promotional Discount Codes
+ * Centrally configurable demonstration promo codes.
  */
 export const PROMO_CONFIG = {
-  'ECORCE20': {
+  ECORCE20: {
     discountPercent: 20,
-    label: '20% Off ÉCORCE Atelier Privilege',
+    label: '20% Demo Privilege Discount',
   },
-  'FRUITIVO20': {
+  FRUITIVO20: {
     discountPercent: 20,
-    label: '20% Off Welcome Offer',
+    label: '20% Legacy Demo Discount',
   },
-};
+}
 
 /**
- * Get product price in INR by ID
+ * Retrieves the configured product price in INR by product ID.
  * @param {string} id
  * @returns {number}
  */
 export function getProductPriceINR(id) {
-  return PRODUCT_PRICES_INR[id] || 5999;
+  return PRODUCT_PRICES_INR[id] ?? PRODUCT_PRICES_INR['ruby-passion']
 }
-

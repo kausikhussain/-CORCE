@@ -168,6 +168,18 @@
   }
 }
 
+@media (max-width: 640px) {
+  .reviews-stats-bar {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 20px;
+  }
+
+  .r-stat-divider {
+    display: none;
+  }
+}
+
 @media (max-width: 520px) {
   .reviews {
     padding: 80px 24px;

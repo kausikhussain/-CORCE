@@ -27,9 +27,15 @@ const ICONS = {
 const SocialIcons = ({ items = ['instagram', 'facebook', 'twitter'], className = '' }) => (
   <div className={`social-icons ${className}`}>
     {items.map((item) => (
-      <a key={item} href="#" className="social-icons-btn" aria-label={item}>
+      <button
+        key={item}
+        type="button"
+        className="social-icons-btn"
+        aria-label={`${item} showcase link (not connected)`}
+        title={`${item} showcase link (demo)`}
+      >
         {ICONS[item]}
-      </a>
+      </button>
     ))}
   </div>
 )

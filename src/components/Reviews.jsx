@@ -53,31 +53,31 @@ const Reviews = () => {
   return (
     <section className="reviews" id="reviews" ref={sectionRef}>
       <div className="reviews-header">
-        <span className="reviews-kicker">Verified Experiences</span>
-        <h2 className="reviews-heading">Loved By Discerning Fragrance Lovers</h2>
+        <span className="reviews-kicker">Editorial Profiles · Concept Demo</span>
+        <h2 className="reviews-heading">Curated Olfactive Impressions</h2>
         <p className="reviews-subheading">
-          Thousands have switched to our organic cold-pressed botanical extraits.
+          Illustrative scent impressions showcasing the character of each conceptual blend (sample placeholder copy, not verified buyer reviews).
         </p>
 
         <div className="reviews-stats-bar">
           <div className="r-stat">
-            <span className="r-stat-number">4.9 / 5.0</span>
+            <span className="r-stat-number">04 Extraits</span>
             <div className="r-stat-stars">
               {Array.from({ length: 5 }, (_, i) => (
                 <Star key={i} />
               ))}
             </div>
-            <span className="r-stat-label">Average Customer Score</span>
+            <span className="r-stat-label">Signature Concept Series</span>
           </div>
           <div className="r-stat-divider" />
           <div className="r-stat">
-            <span className="r-stat-number">2,400+</span>
-            <span className="r-stat-label">Verified Five-Star Reviews</span>
+            <span className="r-stat-number">50 ml</span>
+            <span className="r-stat-label">Concept Flacon Preview</span>
           </div>
           <div className="r-stat-divider" />
           <div className="r-stat">
-            <span className="r-stat-number">100%</span>
-            <span className="r-stat-label">Cruelty-Free & Natural</span>
+            <span className="r-stat-number">INR (₹)</span>
+            <span className="r-stat-label">Localized Storefront Demo</span>
           </div>
         </div>
       </div>
@@ -97,7 +97,7 @@ const Reviews = () => {
               </div>
               <p className="review-text">&ldquo;{r.text}&rdquo;</p>
               <span className="review-name">{r.name}</span>
-              <span className="review-role">Verified Buyer ✓</span>
+              <span className="review-role">Sample Persona · Demo</span>
             </div>
           </div>
         ))}

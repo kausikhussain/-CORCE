@@ -6,8 +6,8 @@ import './PromoOffers.css'
 const TILES = [
   {
     image: '/banner/9d2935b8-e64b-4da5-bbf9-131a9b83f82e.png',
-    heading: '20% Off Privilege Offer',
-    body: 'Exclusive welcome benefit: apply code ECORCE20 at checkout to enjoy 20% savings on your flacon.',
+    heading: '20% Demo Privilege Offer',
+    body: 'Try sample code ECORCE20 in the shopping bag drawer to preview an instant 20% discount calculation.',
     cta: 'Apply ECORCE20 Code',
     action: 'promo',
     code: 'ECORCE20',
@@ -24,8 +24,8 @@ const TILES = [
   },
   {
     image: '/banner/3452da4c-b8af-400c-8278-89986c138532.png',
-    heading: `Free Shipping Over ${formatINR(SHIPPING_CONFIG.freeShippingThresholdINR)}`,
-    body: "Complimentary temperature-controlled insured express transit directly to your door across India.",
+    heading: `Free Shipping Tier Over ${formatINR(SHIPPING_CONFIG.freeShippingThresholdINR)}`,
+    body: `Demo cart totals of ${formatINR(SHIPPING_CONFIG.freeShippingThresholdINR)} or more unlock complimentary estimated shipping in the UI simulation.`,
     cta: 'Explore Best Sellers',
     action: 'scroll',
     icon: (

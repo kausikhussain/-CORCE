@@ -37,12 +37,13 @@ const Hero = () => {
   // reference Hero: animate the real element via GSAP ScrollTrigger, no
   // clone needed.
   useLayoutEffect(() => {
+    const heroEl = heroRef.current
     const flyEl = bottleFlyRefs.current[current.id]
     const cardImg = document.querySelector(
       `.bs-card-img[data-perfume-id="${current.id}"]`
     )
     const card = cardImg?.closest('.bs-card')
-    if (!flyEl || !cardImg || !card) return
+    if (!heroEl || !flyEl || !cardImg || !card) return
 
     document.querySelectorAll('.bs-card-img').forEach((img) => {
       img.style.opacity = ''
@@ -84,7 +85,7 @@ const Hero = () => {
           scale,
           ease: 'none',
           scrollTrigger: {
-            trigger: heroRef.current,
+            trigger: heroEl,
             start: 'top top',
             endTrigger: card,
             end: 'top 140px',
@@ -95,12 +96,12 @@ const Hero = () => {
             // transit. Lift Hero above it only while actually scrubbing
             // through the fly range, and drop it back once at either end.
             onUpdate: (self) => {
-              heroRef.current.style.zIndex = self.progress > 0 && self.progress < 1 ? 25 : ''
+              heroEl.style.zIndex = self.progress > 0 && self.progress < 1 ? 25 : ''
             },
             onLeave: () => {
               cardImg.style.opacity = '1'
               flyEl.style.opacity = '0'
-              heroRef.current.style.zIndex = ''
+              heroEl.style.zIndex = ''
             },
             onEnterBack: () => {
               cardImg.style.opacity = '0'
@@ -108,7 +109,7 @@ const Hero = () => {
             },
           },
         })
-      }, heroRef)
+      }, heroEl)
     })
 
     return () => {
@@ -116,7 +117,7 @@ const Hero = () => {
       ctx?.revert()
       cardImg.style.opacity = ''
       flyEl.style.opacity = ''
-      heroRef.current.style.zIndex = ''
+      heroEl.style.zIndex = ''
       gsap.set(flyEl, { zIndex: '', x: 0, y: 0, scale: 1 })
     }
   }, [index, current.id])
@@ -178,8 +179,8 @@ const Hero = () => {
               Fragrance
             </h1>
             <motion.p animate={{ color: current.subTextColor }} transition={BG_TRANSITION}>
-              Crafted with 100% organic ingredients, our fragrances bring
-              nature&apos;s purest essence to you.
+              Inspired by pure woods, florals, and maritime botanicals —
+              explore four signature fragrance concepts.
             </motion.p>
             <div className="hero-actions">
               <button
@@ -265,9 +266,9 @@ const Hero = () => {
                   <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14Z" className="hero-badge-icon-leaf" />
                 </svg>
                 <span>
-                  100%
+                  Botanical
                   <br />
-                  Organic
+                  Concept
                 </span>
               </div>
               <div className={`hero-badge ${current.accent === 'purple' ? 'is-purple' : ''}`}>
@@ -278,9 +279,9 @@ const Hero = () => {
                   />
                 </svg>
                 <span>
-                  Natural
+                  Signature
                   <br />
-                  Essential Oils
+                  Accords
                 </span>
               </div>
             </div>
